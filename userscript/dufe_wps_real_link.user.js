@@ -10,8 +10,8 @@
 // @license      MIT
 // @homepageURL  https://github.com/YiZhiBenBi01/dufe-wps-link
 // @supportURL   https://github.com/YiZhiBenBi01/dufe-wps-link/issues
-// @updateURL    https://raw.githubusercontent.com/YiZhiBenBi01/dufe-wps-link/main/dufe_wps_real_link.user.js
-// @downloadURL  https://raw.githubusercontent.com/YiZhiBenBi01/dufe-wps-link/main/dufe_wps_real_link.user.js
+// @updateURL    https://raw.githubusercontent.com/YiZhiBenBi01/dufe-wps-link/main/userscript/dufe_wps_real_link.user.js
+// @downloadURL  https://raw.githubusercontent.com/YiZhiBenBi01/dufe-wps-link/main/userscript/dufe_wps_real_link.user.js
 // ==/UserScript==
 
 (function () {
