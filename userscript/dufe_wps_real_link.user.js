@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DUFEE 课件真实链接提取器
 // @namespace    https://github.com/YiZhiBenBi01/dufe-wps-link
-// @version      1.1
+// @version      1.2
 // @description  东北财经大学（白果云 ginkgostu）课程详情页 WPS 在线预览课件的真实下载链接提取器：自动识别 weboffice 预览链接、解码出源站直链，仅在当前页面悬浮窗显示，不自动跳转。支持 Tampermonkey / Violentmonkey。
 // @author       WorkBuddy
 // @match        https://ginkgostu.dufe.edu.cn/course/detail*
@@ -158,15 +158,18 @@
         .then(() => alert('已复制 ' + list.length + ' 个真实链接'))
         .catch(() => prompt('复制下面的真实链接：', txt));
     } else if (act === 'dl') {
-      // 源站 CORS 为 *，可直接 fetch 成 blob 下载，绕开 Referer 限制
+      // 走浏览器原生下载通道：不依赖 fetch/XHR，避免 CORS 或广告拦截/下载管理扩展
+      // 拦截 XHR 导致 TypeError: Failed to fetch。源站自带 Content-Disposition，
+      // 跨域时 a.download 会被忽略，但仍会以正确文件名保存。
       const it = list[i];
-      fetch(it.real).then(r => r.blob()).then(b => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(b);
-        a.download = it.name || 'download';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      }).catch(e => alert('下载失败（可能被源站拦截）：' + e));
+      const a = document.createElement('a');
+      a.href = it.real;
+      a.download = it.name || '';
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
   }
 
